@@ -27,7 +27,7 @@ public class Vacation {
     private String vacationTitle;
     @Column(name="description")
     private String description;
-    @Column(name="travel_fare", nullable = false)
+    @Column(name="travel_fare_price", nullable = false)
     private BigDecimal travelPrice;
     @Column(name="image_url")
     private String imageUrl;

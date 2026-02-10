@@ -23,9 +23,9 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="customer_id")
     private Long id;
-    @Column(name="first_name", nullable = false)
+    @Column(name="customer_first_name", nullable = false)
     private String firstName;
-    @Column(name="last_name", nullable = false)
+    @Column(name="customer_last_name", nullable = false)
     private String lastName;
     @Column(name="address", nullable = false)
     private String address;
@@ -37,7 +37,7 @@ public class Customer {
     @Column(name="create_date")
     private Date createDate;
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name="last_date")
+    @Column(name="last_update")
     private Date lastUpdate;
     @ManyToOne
     @JoinColumn(name="division_id")

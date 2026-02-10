@@ -34,8 +34,6 @@ public class Division {
     @ManyToOne
     @JoinColumn(name="country_id")
     private Country country;
-    @Column
-    private Long countryId;
     @OneToMany(mappedBy = "division", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Customer> customers = new HashSet<>();

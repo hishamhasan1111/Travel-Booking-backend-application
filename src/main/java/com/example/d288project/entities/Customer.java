@@ -3,6 +3,9 @@ package com.example.d288project.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,14 +26,23 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="customer_id")
     private Long id;
+    @NotBlank(message = "First name is required")
+    @Size(max = 255, message = "First name cannot exceed 255 characters")
     @Column(name="customer_first_name", nullable = false)
     private String firstName;
+    @NotBlank(message = "Last name is required")
+    @Size(max = 255, message = "Last name cannot exceed 255 characters")
     @Column(name="customer_last_name", nullable = false)
     private String lastName;
+    @NotBlank(message = "Address is required")
     @Column(name="address", nullable = false)
     private String address;
+    @NotBlank(message = "Postal Code is required")
+    @Size(max = 255)
     @Column(name="postal_code", nullable = false)
     private String postalCode;
+    @NotBlank(message = "Phone is required")
+    @Size(max = 255)
     @Column(name="phone", nullable = false)
     private String phone;
     @Temporal(TemporalType.TIMESTAMP)
@@ -39,6 +51,7 @@ public class Customer {
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name="last_update")
     private Date lastUpdate;
+    @NotNull(message = "Division is required")
     @ManyToOne
     @JoinColumn(name="division_id")
     private Division division;

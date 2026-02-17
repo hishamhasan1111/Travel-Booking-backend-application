@@ -27,7 +27,7 @@ public class CheckoutServiceImpl implements CheckoutService{
     public PurchaseResponse placeOrder(Purchase purchase) {
         Customer customer = purchase.getCustomer();
         Cart cart = purchase.getCart();
-        Set<CartItem> cartItems = purchase.getCarItems();
+        Set<CartItem> cartItems = purchase.getCartItems();
 
         String trackingNumber = UUID.randomUUID().toString();
         cart.setOrderTrackingNumber(trackingNumber);
@@ -37,6 +37,7 @@ public class CheckoutServiceImpl implements CheckoutService{
             for(CartItem item : cartItems){
                 item.setCart(cart);
             }
+            cart.setCartItems(cartItems);
         }
 
         cartRepo.save(cart);

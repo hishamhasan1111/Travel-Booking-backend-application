@@ -26,6 +26,6 @@ public class Purchase {
     @NotNull(message = "Cart items are required!")
     @NotEmpty(message = "Cart items can not be empty")
     @Valid
-    private Set<CartItem> carItems;
+    private Set<CartItem> cartItems;
 
 }

@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -17,27 +19,26 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Vacation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="vacation_id")
     private Long id;
     @Column(name="vacation_title", nullable = false)
-    private String vacationTitle;
+    private String vacation_title;
     @Column(name="description")
     private String description;
     @Column(name="travel_fare_price", nullable = false)
-    private BigDecimal travelPrice;
+    private BigDecimal travel_price;
     @Column(name="image_url")
-    private String imageUrl;
-    @Temporal(TemporalType.TIMESTAMP)
+    private String image_URL;
+    @CreationTimestamp
     @Column(name="create_date")
-    private Date createDate;
-    @Temporal(TemporalType.TIMESTAMP)
+    private Date create_date;
+    @UpdateTimestamp
     @Column(name="last_update")
-    private Date lastUpdate;
+    private Date last_update;
     @OneToMany(mappedBy = "vacation", cascade = CascadeType.ALL)
-    @JsonIgnore
+   // @JsonIgnore
     private Set<Excursion> excursions = new HashSet<>();
 }

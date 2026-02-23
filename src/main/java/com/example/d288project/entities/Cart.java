@@ -11,6 +11,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -22,7 +24,7 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
+
 public class Cart {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,27 +35,30 @@ public class Cart {
     @NotNull(message = "Package price is required")
     @DecimalMin(value="0.0", inclusive = true, message = "Package price can not be negative!")
     @Column(name="package_price", nullable = false)
-    private BigDecimal packagePrice;
+    private BigDecimal package_price;
     @NotNull(message = "Party size is required")
-    @Min(value = 1, message = "PArty size must be at least 1!")
+    @Min(value = 1, message = "Party size must be at least 1!")
     @Column(name="party_size", nullable = false)
-    private int partySize;
+    private int party_size;
     @NotNull(message = "Status is required!")
     @Enumerated(EnumType.STRING)
     @Column(name="status")
     private StatusType status;
-    @Temporal(TemporalType.TIMESTAMP)
+    @CreationTimestamp
     @Column(name="create_date")
-    private Date createDate;
-    @Temporal(TemporalType.TIMESTAMP)
+    private Date create_date;
+    @UpdateTimestamp
     @Column(name="last_update")
-    private Date lastUpdate;
+    private Date last_update;
     @NotNull(message = "Customer is required!")
     @ManyToOne
     @JoinColumn(name="customer_id")
     private Customer customer;
     @Valid
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private Set<CartItem> cartItems = new HashSet<>();
+    private Set<CartItem> cartItem = new HashSet<>();
+
+    public void add(CartItem cartItem) {
+
+    }
 }

@@ -6,6 +6,7 @@ import com.example.d288project.dao.CustomerRepo;
 import com.example.d288project.entities.Cart;
 import com.example.d288project.entities.CartItem;
 import com.example.d288project.entities.Customer;
+import com.example.d288project.entities.StatusType;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -43,11 +44,11 @@ public class CheckoutServiceImpl implements CheckoutService{
         Customer customer = purchase.getCustomer();
         cart.setCustomer(customer);
 
-        if(customer.getCarts() == null){
+        /*if(customer.getCarts() == null){
             customer.setCarts(new HashSet<>());
         }
-        customer.getCarts().add(cart);
-
+        customer.getCarts().add(cart);*/
+        cart.setStatus(StatusType.ordered);
         cartRepo.save(cart);
         return new PurchaseResponse(orderTrackingNumber);
     }

@@ -2,6 +2,7 @@ package com.example.d288project.entities;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,14 +25,19 @@ public class Division {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="division_id")
     private Long id;
-    @Column(name="division")
+
+    @Column(name="division", nullable = false)
+    //@JsonProperty("division_name")
     private String division_name;
+
     @CreationTimestamp
     @Column(name="create_date")
     private Date create_date;
+
     @UpdateTimestamp
     @Column(name="last_update")
     private Date last_update;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="country_id", nullable = false, insertable = false, updatable = false)
     private Country country;
@@ -42,10 +48,10 @@ public class Division {
 
 
     @Column(name="country_id")
-    private Long country_id;
-    public void setCountry(Country country){
+    private long country_id;
+    /*public void setCountry(Country country){
         setCountry_id(country.getId());
         this.country= country;
         //this.country_id = (country == null) ? null : country.getId();
-    }
+    }*/
 }

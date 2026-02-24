@@ -25,14 +25,17 @@ public class CartItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="cart_item_id")
     private Long id;
+
     @NotNull(message = "Vacation is required!")
     @ManyToOne
     @JoinColumn(name="vacation_id")
     private Vacation vacation;
+
     @NotNull(message = "Cart is required!")
     @ManyToOne
     @JoinColumn(name="cart_id")
     private Cart cart;
+
     @ManyToMany
     @JoinTable(
             name = "excursion_cartitem",
@@ -43,6 +46,7 @@ public class CartItem {
     @CreationTimestamp
     @Column(name="create_date")
     private Date create_date;
+
     @UpdateTimestamp
     @Column(name="last_update")
     private Date last_update;

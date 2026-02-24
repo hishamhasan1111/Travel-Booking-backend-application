@@ -54,7 +54,7 @@ public class Customer {
     @Column(name="last_update")
     private Date last_update;
     @NotNull(message = "Division is required")
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="division_id")
     private Division division;
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
